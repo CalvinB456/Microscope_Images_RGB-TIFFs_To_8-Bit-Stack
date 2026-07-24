@@ -4,7 +4,6 @@
 // Batch mode scans through subfolders, searching for image names ending with CH1, CH2, CH3, or CH4, then stacks the ones the user wants and pseudocolors them
 // Made by Calvin Brooks
 // Started development 4/22/26
-// Version notes available at the end of the macro
 // This macro does contain some AI generated code
 // Note: this macro does not work for Z stack or time series images (yet)
 
@@ -477,32 +476,6 @@ setBatchMode(false);
 Dialog.create("Done");
 Dialog.show();
 
-
-// Version 1 of the macro relied on the user to open the images, and pseudocolor choices were based on the number of images in the stack and my typical channel assignments.  Macro also allowed user to set ROIs while stacking or not.
-// Version 2 added batch processing, pseudocolor choices and stacking based on user specification.  non-batch processing updated to apply color choices based on user input
-// Version 3 updated to work on Windows.  
-//// Path separator for MacOS (Unix) is "/" while the path separator for windows is "\". Updated file name function to treat "\" as "/".  
-////// Maybe improvements to this code could be made with the File.separator, or File.pathseparator commands, it could get rid of some code, but for right now it's working
-//// The code checked for the presence of the files to be stacked by checking for the presence of a channel 1 image, if no channel 1 image was detected, it would skip the folder
-////// I have no clue how this worked on the mac, but it did, even when no channel 1 image was present
-////// Code was changed so it checked for the presence of any channel imaqge
-//// On Windows, the stack order is always based on the order the windows were opened, leading to the stack being out of order on manual mode
-////// Batch mode not affected because it already opens the images in the correct order
-////// On MacOS, the channels always stacked in order
-////// Code for non-batch was updated so that the user specifies the folder, and the images are opened automatically in the proper order and stacked
-////// Basically, it's a copy of the "processOneFolder" function from batch mode, but without the functions to scan any subfolders
-////// non-batch code now automatically saves stacked image into the same folder as the individual images
-////// Also, since only one folder is processed, the log for missing files is removed, if missing files are detected, it will let the user know in the log
-////// After logging missing files in non-batch, warning message generated for user, and after acknowledgement the macro aborts
-// Version 4 changed the conversion order
-//// Previous versions converted images to 16 bit on opening, then did the 8 bit and back thing after stacking
-//// The image is dimmed when going from RGB to 16 bit greyscale, converting to 8 bit makes the image brighter
-////// I was converting back to 16 bit for analysis, but this actually doesn't change the fluorescence values
-//// When the conversions are done after stacking, the fluorescense values ended up lower than if the image was converted to 8 bit before stacking
-////// I don't know why this is
-//// To remedy this, the conversion to 8 bit is done for each individual image after opening and before stacking
-//// Also, since the conversion back to 16 bit doesn't change the fluorescece, and 16 bit does not change any downstream processes
-////// I decided to not convert images back to 16 bit after converting them to 8 bit
 
 
 	
