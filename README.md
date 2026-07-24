@@ -7,7 +7,8 @@ PURPOSE:
 
     In older versions of the Keyence BZ-X software, each channel is saved as a separate TIFF file, but the file is written as an RGB stack
         Meaning: when opened with ImageJ, each image is a 3 channel stack labelled "Red", "Green", and "Blue" despite the fact that each image consists of a single color
-    If this describes the image you have: This macro cannot help you yet, a future version will convert these
+    If this describes the image you have: This macro will work for that image
+    IMPORTANT: See "Parameters" section on "Old Images"
 
     In newer versions of the BZ-X software, each channel is saved as a separate TIFF file, but the file type is a single pane RGB image
         Meaning: when opened with ImageJ, each image is a single image (not a stack), and the image says RGB in the top left corner
@@ -59,6 +60,9 @@ Image preparation:
 Parameters:
     Upon hitting run, a dialog box will appear
 
+    Old Images:
+        Check this box if you are converting the old images (see purpose section)
+
     Batch Mode:
     If batch mode box is checked, upon hitting "OK":
         -User will be prompted to set an input directory, this should be the highest level folder that contains all the images to be processed
@@ -108,10 +112,6 @@ KNOWN LIMITATIONS:
 
 This macro will not work if any other images are open in ImageJ, make sure you close all images before running this macro
     A future version of this macro will close all images automatically when starting this macro
-
-This macro currently only works for the images from the newer version of the BZ-X Viewer software
-    The newer images do not appear as a stack when opened in ImageJ, but still say "RGB" in the top left corner
-    A future version will work with the older images
 
 In batch mode, images are saved to a specified output folder, not saved to the folder they came from
     This was done to simplify downstream image analysis, as iterative processes from a single folder are much simpler and much more common
@@ -185,5 +185,8 @@ Version 4: (July 2026)
     ReadMe written
     Version notes removed from code
 
-
+Version 5: (August 2026)
+    Macro updated to work with old images
+        With old images, some additional steps are needed after opening the images
+        User must specify whether the images are the old kind or new kind
 
