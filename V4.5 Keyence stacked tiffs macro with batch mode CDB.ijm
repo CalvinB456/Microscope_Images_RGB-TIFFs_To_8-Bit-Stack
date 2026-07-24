@@ -391,12 +391,12 @@ if (Batch){
             	continue;
 
         		suffix = "_" + channels[i] + ".tif";
-        		file = findFile(dir, suffix);
+        		file = findFile(inputDir, suffix);
         
         		// Opening and initial conversions different for old images
 				if (OldImages) {
 					// Process for old images (RGB stack)
-					open(dir + file); 
+					open(inputDir + file); 
 					originalID = getImageID();
 					run("RGB Color");
 					run("16-bit");
@@ -408,7 +408,7 @@ if (Batch){
 					selectImage(newID);
 				 }else {
 					// Process for new images (RGB tiff)
-					open(dir + file);
+					open(inputDir + file);
         			run("16-bit"); 
 					run("8-bit");
 				 }
