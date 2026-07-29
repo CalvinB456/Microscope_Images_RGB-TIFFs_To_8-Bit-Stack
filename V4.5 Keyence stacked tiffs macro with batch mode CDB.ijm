@@ -11,7 +11,7 @@
 // Instructions and user inputs
 Dialog.create("Read Me");
 Dialog.addMessage("If the images are a 3 channel RGB stack, check the box below, if the images are a single pane RGB Tiff, do not check the box");
-Dialog.addCheckbox("Old Images", false);
+Dialog.addCheckbox("RGB Stack", false);
 Dialog.addMessage("This macro assumes that the image file names end with _CH1, _CH2, _CH3, or _CH4");
 Dialog.addMessage("Batch mode works through subfolders, select the highest order folder");
 Dialog.addCheckbox("Batch Mode", false);
