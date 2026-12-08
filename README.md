@@ -97,7 +97,7 @@ Image identification:
 
 For each identified Folder:
     Opening images you want to stack:
-        Based on user input, channels not set to "Do Not Stack" are located in the folder
+        Based on user input, channels not set to "Do Not Stack" are ignored
         If one of the needed images is missing, user is notified in a log file with the name of the folder and the missing images
         Images to stack are opened, converted to 16 bit, then 8 bit
     Images converted to a stack, then a hyperstack
