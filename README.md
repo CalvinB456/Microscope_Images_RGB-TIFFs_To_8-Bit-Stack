@@ -19,8 +19,11 @@ USE:
 
 Install and Run:  
 
-    ImageJ Version: This macro was written for FIJI version 2.14.0/1.54f and functions for the latest version (as of 7/1/26) FIJI for windows
+    ImageJ Version: This macro was written for FIJI version 2.14.0/1.54f on mac
+      -Tested up to Mac FIJI 2.16.0/1.54p
+      -Tested up to Windows FIJI 2.16.0/1.54p
     Functionality cannot be garunteed in base ImageJ
+      -I am not sure if anything in this macro requires FIJI plugins
 
     To run this macro: simply drag and drop the .ijm file into the FIJI toolbar, it will open in the macro editor window, then hit "Run" at the bottom of the window
 
@@ -63,7 +66,10 @@ Parameters:
     If batch mode box is checked, upon hitting "OK":
         -User will be prompted to set an input directory, this should be the highest level folder that contains all the images to be processed
         -User will be prompted to set an output directory, this single location is where all the images will be saved after processing
-        -Once directories are set, the macro will scan through all subfolders in the input directory, identify the folders containing the images with the suffix "_CH#.tif", and each of those folders will be processed
+        -Once directories are set: 
+            -The macro will scan through all subfolders in the input directory
+            -identify the folders containing the images with the suffix "_CH#.tif"
+            -each of those folders will be processed
     If the box is not checked: 
         -User will only be prompted for the folder that contains the images
         -Only that folder is processed
