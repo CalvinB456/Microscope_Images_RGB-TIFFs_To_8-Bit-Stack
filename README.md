@@ -10,12 +10,11 @@ PURPOSE:
 
     In older versions of the Keyence BZ-X software, each channel is saved as a separate TIFF file, but the file is written as an RGB stack
         Meaning: when opened with ImageJ, each image is a 3 channel stack labelled "Red", "Green", and "Blue" despite the fact that each image consists of a single color
-    If this describes the image you have: This macro cannot help you yet, a future version will convert these
 
     In newer versions of the BZ-X software, each channel is saved as a separate TIFF file, but the file type is a single pane RGB image
         Meaning: when opened with ImageJ, each image is a single image (not a stack), and the image says RGB in the top left corner
-    If this describes the image you have: This macro will work for that image
 
+    This macro works both for older images and newer images, it will automatically identify the image type, and in batch mode it can convert both types of images in the same run
     This macro takes the input images for your different channels, and converts them into one 8 bit hyperstack TIFF with pseudocolor channels as assigned by the user.  This format is easier to view and can be used for any downstream image analysis
 
 -------------------
@@ -23,8 +22,11 @@ USE:
 
 Install and Run:  
 
-    ImageJ Version: This macro was written for FIJI version 2.14.0/1.54f and functions for the latest version (as of 7/1/26) FIJI for windows
+    ImageJ Version: This macro was written for FIJI version 2.14.0/1.54f on mac
+      -Tested up to Mac FIJI 2.16.0/1.54p
+      -Tested up to Windows FIJI 2.16.0/1.54p
     Functionality cannot be garunteed in base ImageJ
+      -I am not sure if anything in this macro requires FIJI plugins
 
     To run this macro: simply drag and drop the .ijm file into the FIJI toolbar, it will open in the macro editor window, then hit "Run" at the bottom of the window
 
@@ -62,12 +64,20 @@ Image preparation:
 Parameters:
     Upon hitting run, a dialog box will appear
 
+  
     Batch Mode:
     If batch mode box is checked, upon hitting "OK":
         -User will be prompted to set an input directory, this should be the highest level folder that contains all the images to be processed
         -User will be prompted to set an output directory, this single location is where all the images will be saved after processing
-        -Once directories are set, the macro will scan through all subfolders in the input directory, identify the folders containing the images with the suffix "_CH#.tif", and each of those folders will be processed
-    If the box is not checked, user will only be prompted for the folder that contains the images, only that folder is processed and the resulting image is saved in the same folder.  It only processes one image at a time
+        -Once directories are set: 
+            -The macro will scan through all subfolders in the input directory
+            -identify the folders containing the images with the suffix "_CH#.tif"
+            -each of those folders will be processed
+    If the box is not checked: 
+        -User will only be prompted for the folder that contains the images
+        -Only that folder is processed
+        -The resulting image is saved in the same folder  
+        -It only processes one image at a time
     
     Draw ROIs now:
     If this box is checked:
@@ -77,8 +87,15 @@ Parameters:
         -User can use any tool to do that
         -Once finished, hitting "OK" will continue the process
         -ROI(s) will be added to the ROI manager and saved as an overlay on the image
-        -The image will be saved and closed and the processing of the next image will begin
-    If the box is not checked: Image will be saved without being shown on screen
+        -In batch mode, the image will be saved and closed and the processing of the next image will begin
+        -If not in batch mode, the macro will save the image but will not close it
+    If the box is not checked: 
+        -In batch mode: 
+          -Image will be saved without being shown on screen
+          -Macro will start on the next image
+        -In single image mode
+          -Image will be saved automatically
+          -Image will be left on screen when macro ends
 
     Choose Which Channels to Merge:
     Each dropdown represents a different channel
@@ -96,7 +113,7 @@ Image identification:
 
 For each identified Folder:
     Opening images you want to stack:
-        Based on user input, channels not set to "Do Not Stack" are located in the folder
+        Based on user input, channels not set to "Do Not Stack" are ignored
         If one of the needed images is missing, user is notified in a log file with the name of the folder and the missing images
         Images to stack are opened, converted to 16 bit, then 8 bit
     Images converted to a stack, then a hyperstack
@@ -111,10 +128,6 @@ KNOWN LIMITATIONS:
 
 This macro will not work if any other images are open in ImageJ, make sure you close all images before running this macro
     A future version of this macro will close all images automatically when starting this macro
-
-This macro currently only works for the images from the newer version of the BZ-X Viewer software
-    The newer images do not appear as a stack when opened in ImageJ, but still say "RGB" in the top left corner
-    A future version will work with the older images
 
 In batch mode, images are saved to a specified output folder, not saved to the folder they came from
     This was done to simplify downstream image analysis, as iterative processes from a single folder are much simpler and much more common
@@ -188,5 +201,9 @@ Version 4: (July 2026)
     ReadMe written
     Version notes removed from code
 
-
+Version 5: (December 2026)
+    Macro updated to work with old images
+        With old images, some additional steps are needed after opening the images
+        Macro automatically identifies old images and processes accordingly
+        Added ability to process old and new images in the same batch
 
